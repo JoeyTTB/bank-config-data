@@ -1,0 +1,112 @@
+{
+  "channelInfo": {
+    "bankCode": "EXAMPLE",
+    "bankName": "示例银行",
+    "bankChannelCode": "EXAMPLE_NC",
+    "bankChannelName": "示例银行银企直联",
+    "integrationMethod": "NC",
+    "communicationMode": "Socket"
+  },
+  "directScenes": [
+    {
+      "directSceneCode": "BALANCE_QUERY",
+      "directSceneName": "余额查询",
+      "bankInstructionCode": "balance001",
+      "bankInstructionName": "账户余额查询"
+    }
+  ],
+  "bankInstructions": [
+    {
+      "instructionCode": "balance001",
+      "instructionName": "账户余额查询",
+      "instructionVersion": "V1",
+      "instructionPath": "/balance/query",
+      "status": "已对接",
+      "batchSize": "",
+      "timeSpanDays": "",
+      "encrypted": "否",
+      "delayedPayment": "否",
+      "scheduledPayment": "否"
+    }
+  ],
+  "instructionGroups": [],
+  "instructionRoutes": [
+    {
+      "businessType": "BALANCE_QUERY",
+      "routeCondition": "",
+      "priority": "1",
+      "instructionCode": "balance001"
+    }
+  ],
+  "configurationParameters": [
+    {
+      "parameterGroup": "连接配置",
+      "parameterType": "String",
+      "parameterCode": "socket_charset",
+      "parameterName": "Socket 字符集",
+      "description": "银行 Socket 报文编码",
+      "defaultValue": "GBK",
+      "dropdownOptions": ""
+    }
+  ],
+  "enumDictionaries": [],
+  "responseCodes": [
+    {
+      "instructionCode": "balance001",
+      "communicationResponseCode": "000000",
+      "gatewayResponseCode": "",
+      "batchResponseCode": "",
+      "detailResponseCode": "",
+      "bankDescription": "通讯成功",
+      "platformResponseCode": "S0000",
+      "platformDescription": "成功"
+    }
+  ],
+  "fieldMappings": [
+    {
+      "businessType": "BALANCE_QUERY",
+      "instructionCode": "balance001",
+      "fieldCode": "accountNo",
+      "defaultValue": "",
+      "format": "String",
+      "dataType": "String",
+      "valueMethod": "平台字段",
+      "platformFieldCode": "accountNo",
+      "fixedValue": "",
+      "parameterCode": "",
+      "parameterExpression": "",
+      "functionCode": "",
+      "expression": "",
+      "sequenceRule": "",
+      "contextParameter": "",
+      "direction": "request"
+    },
+    {
+      "businessType": "BALANCE_QUERY",
+      "instructionCode": "balance001",
+      "fieldCode": "balance",
+      "defaultValue": "",
+      "format": "",
+      "dataType": "BigDecimal",
+      "valueMethod": "平台字段",
+      "platformFieldCode": "details[].currentBalance",
+      "fixedValue": "",
+      "parameterCode": "",
+      "parameterExpression": "",
+      "functionCode": "",
+      "expression": "",
+      "sequenceRule": "",
+      "contextParameter": "",
+      "direction": "response"
+    }
+  ],
+  "certificateConfigurations": [],
+  "rateLimits": [],
+  "metadata": {
+    "sources": {"documents": [], "sql": [], "codePaths": []},
+    "openQuestions": [],
+    "sourceConflicts": [],
+    "nonFieldMappingLogic": [],
+    "fieldMappingCoverageExceptions": []
+  }
+}
